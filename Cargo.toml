@@ -1,0 +1,16 @@
+[package]
+name = "microkernel"
+version = "0.1.0"
+edition = "2021"
+description = "Microkernel didático em Rust 100% safe (#![forbid(unsafe_code)]) para UEFI x86_64"
+
+[dependencies]
+uefi = { version = "0.34", features = ["alloc", "global_allocator", "panic_handler"] }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
